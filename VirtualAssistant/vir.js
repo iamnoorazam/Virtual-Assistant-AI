@@ -1,4 +1,4 @@
- 
+  
     let btn = document.querySelector("#btn");
     let content = document.querySelector("#content");
     let voiceGif = document.querySelector("#voice"); // Reference to the GIF
@@ -78,8 +78,8 @@
 
     function takeCommand(message){
         // Check for specific commands
-        if(message.includes("hello") || message.includes("hey")){
-            speak("hello sir, what can I help you with?")
+        if(message.includes("hello") || message.includes("Hii")){
+            speak("I am shifra what can i help you ?")
         }else if(message.includes("who are you")){
             speak("i am virtual assistant,created by Noor")
         }else if(message.includes("open youtube")){
@@ -93,6 +93,16 @@
           else if(message.includes("open facebook")){
             speak("opening facebook....")
             window.open("https://www.facebook.com/")
+        }else if(message.includes("time")){
+            let time = new Date().toLocaleString(undefined,{hour:"numeric",minute:"numeric"})
+            speak(time)
+        }else if(message.includes("date")){
+            let date= new Date().toLocaleString(undefined,{day:"numeric",month:"numeric"})
+            speak(date)
+        }else{
+            let finalText = "this is what i found on internet regarding " + message.replace("shipra","") || message.replace("shifra","")
+            speak(finalText)
+            window.open(`https://www.google.com/search?q=${message.replace("shipra","")}`,"_blank")
         }
         
      }
